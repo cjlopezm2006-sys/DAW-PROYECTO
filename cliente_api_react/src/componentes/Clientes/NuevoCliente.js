@@ -1,67 +1,88 @@
 import React, { useState } from "react";
-const NuevoProducto = () => {
+const NuevoCliente = () => {
 
-    const [producto, guardarProductos] = useState({ nombre: '', precio: '' })
+    const [cliente, guardarClientes] = useState({
+        nombre: '', apellido: '',
+        email: '', telefono: '', empresa: ''
+    })
 
     const [archivo, guardarArchivos] = useState('')
 
-    const agregarProducto = async (e) => {
+    const agregarCliente = async (e) => {
         e.preventDefault()
         const formData = new FormData()
-        formData.append('nombre', producto.nombre)
-        formData.append('precio', producto.precio)
+        formData.append('nombre', cliente.nombre)
+        formData.append('apellido', cliente.apellido)
+        formData.append('email', cliente.email)
+        formData.append('telefono', cliente.telefono)
+        formData.append('empresa', cliente.empresa)
         formData.append('imagen', archivo)
 
         try {
-            const rest = await fetch('http://localhost:5000/productos', {
+            const rest = await fetch('http://localhost:5000/clientes', {
                 method: 'POST',
                 body: formData
             })
             const data = await rest.json()
-            alert('⟡ Se agregó un nuevo producto ⟡')
+            alert('⟡ Se agregó un nuevo Cliente ⟡')
 
         } catch (error) {
             console.log(error)
         }
     }
-    const leerDatos =(e) =>{
-        guardarProductos({
-            ...producto,
+    const leerDatos = (e) => {
+        guardarClientes({
+            ...cliente,
             [e.target.name]: e.target.value
         })
     }
-    const leerArchivos = (e) =>{
+    const leerArchivos = (e) => {
         guardarArchivos(e.target.files[0])
     }
 
     return (
         <div>
-            <h2> 𐂂 Nuevo Producto 𐂂</h2>
+            <h2> 𐂂 Nuevo Cliente 𐂂</h2>
 
-            <form onSubmit={agregarProducto}>
+            <form onSubmit={agregarCliente}>
                 <legend> ⋆⁺₊ Llena todos los campos ⋆⁺₊ </legend>
 
                 <div class="campo">
                     <label>⊹ Nombre:</label>
-                    <input type="text" placeholder="Nombre Producto" name="nombre" onChange={leerDatos}/>
+                    <input type="text" placeholder="Nombre Cliente" name="nombre" onChange={leerDatos} />
                 </div>
 
                 <div class="campo">
-                    <label>⊹ Precio:</label>
-                    <input type="number" name="precio" min="0.00" step="0.01" placeholder="Precio" onChange={leerDatos} />
+                    <label>⊹ Apellido:</label>
+                    <input type="text" placeholder="Apellido" name="apellido" onChange={leerDatos} />
+                </div>
+
+                <div class="campo">
+                    <label>⊹ Email:</label>
+                    <input type="text" placeholder="Email" name="email" onChange={leerDatos} />
+                </div>
+
+                <div class="campo">
+                    <label>⊹ Telefono:</label>
+                    <input type="text" placeholder="Telefono cliente" name="telefono" onChange={leerDatos} />
+                </div>
+
+                <div class="campo">
+                    <label>⊹ Empresa:</label>
+                    <input type="text" placeholder="Empresa Cliente" name="empresa" onChange={leerDatos} />
                 </div>
 
                 <div class="campo">
                     <label>⊹ Imagen:</label>
-                    <input type="file" name="imagen" onChange={leerArchivos}/>
+                    <input type="file" name="imagen" onChange={leerArchivos} />
                 </div>
 
                 <div class="enviar">
-                    <input type="submit" class="btn btn-azul" value="Agregar Producto" />
+                    <input type="submit" class="btn btn-azul" value="Agregar Cliente" />
                 </div>
             </form>
         </div>
     )
 }
 
-export default NuevoProducto;
+export default NuevoCliente;
