@@ -9,7 +9,7 @@ const router = express.Router();
 module.exports = function () {
 
     router.get("/clientes", cliente_controlador.mostrar_clientes);
-    router.post("/clientes", cliente_controlador.nuevo_cliente)
+    router.post("/clientes", cliente_controlador.subirArchivo, cliente_controlador.nuevo_cliente)
 
     
 

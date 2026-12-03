@@ -26,6 +26,10 @@ const clientesSchema = new Schema ({
         type: String ,
         trim : true
     },
+        imagen: {
+        type: String ,
+        trim : true
+    }
 
 })
 
