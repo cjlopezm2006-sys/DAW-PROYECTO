@@ -1,23 +1,34 @@
-const Producto = ({producto}) => {
-    const {_id, nombre, precio, imagen} = producto
+import React from "react";
+
+const Producto = ({ producto }) => {
+    const { _id, nombre, precio, imagen } = producto;
+
     return (
-        <li class="producto">
-            <div class="info-producto">
-                <p class="nombre">{nombre}</p>
-                <p class="precio"> Precio: {precio}</p>
-                <p> {imagen}</p>
+        <li className="producto">
+            <div className="info-producto">
+                <p className="nombre">{nombre}</p>
+                <p className="precio">Precio: {precio}</p>
+                {
+                    imagen ?
+                    (<img src = {
+                        `http://localhost:5000/${imagen}`
+                    } width={200}></img>)
+                    : null
+                }
             </div>
-            <div class="acciones">
-                <a href="#" class="btn btn-azul">
-                    <i class="fas fa-pen-alt"></i>
-                    Editar producto
+            
+            <div className="acciones">
+                <a href="#" className="btn btn-azul">
+                    <i className="fas fa-pen-alt"></i>
+                    Editar Producto
                 </a>
-                <button type="button" class="btn btn-rojo btn-eliminar">
-                    <i class="fas fa-times"></i>
-                    Eliminar producto
+                <button type="button" className="btn btn-rojo btn-eliminar">
+                    <i className="fas fa-times"></i>
+                    Eliminar Producto
                 </button>
             </div>
         </li>
-    )
-}
-export default Producto
+    );
+};
+
+export default Producto;
