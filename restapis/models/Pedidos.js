@@ -1,0 +1,27 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const pedidosSchema = new Schema({
+    cliente: {
+        type: Schema.Types.ObjectId,
+        ref: "Clientes",
+        required: true
+    },
+    pedido: [{
+        producto: {
+            type: Schema.Types.ObjectId,
+            ref: "Productos",
+            required: true
+        },
+        cantidad: {
+            type: Number,
+            required: true
+        }
+    }],
+    total: {
+        type: Number,
+        required: true
+    }
+});
+
+module.exports = mongoose.model("Pedidos", pedidosSchema);
