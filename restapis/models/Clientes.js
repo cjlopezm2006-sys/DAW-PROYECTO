@@ -25,7 +25,7 @@ const clientesSchema = new Schema ({
         empresa: {
         type: String ,
         trim : true
-    }
+    },
 
 })
 

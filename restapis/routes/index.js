@@ -15,7 +15,7 @@ module.exports = function () {
 
 
     router.get("/productos", producto_controlador.mostrar_productos)
-    router.post("/productos", producto_controlador.nuevo_producto)
+    router.post("/productos", producto_controlador.subirArchivo, producto_controlador.nuevo_producto)
 
 
 
